@@ -144,77 +144,91 @@ const FILLER = [
   "think outside the box", "seasoned professional", "highly motivated", "best-in-class", "rockstar",
 ];
 
-// Everything a fresh Claude chat needs to write one tailored resume: the full posting,
-// her whole profile, and every rule. Nothing else has to be typed.
+// The original tool's resume prompt (the one that got her the most interviews), run in a Claude chat.
+// It keeps the original's two steps and rules. Changes from the original are only her later corrections:
+// $472M+, her own-results dollar rule, role-related titles instead of Founder, education only when a
+// degree is asked for, no trial offer, and Claude making the PDF.
 export function buildChatPrompt(job: Job, posting: string): string {
   const extra = ADDITIONAL_EXPERIENCE.map((e) => `- ${e}`).join("\n") || "(none)";
   const file = resumeFileName(job.title);
-  return `I'm ${CONTACT.name}. Write my resume tailored to the job posting below, so I read as the right candidate: someone who already does this job. It must pass applicant tracking systems (ATS) and impress the hiring manager. A reader should see the posting's own function, duties, and vocabulary throughout.
+  return `You are writing a highly tailored, interview-winning resume for ${CONTACT.name}. This resume must be so well-matched to the job that a hiring manager immediately sees her as a top candidate.
 
-Before writing, pick out the posting's exact keywords, required qualifications, responsibilities, tools, and level. Then write the resume using those exact words wherever they truthfully describe my experience.
+STEP 1 (do this silently, do not show it): extract the key requirements and must-have skills from the job posting below. Be specific: pull the exact phrases and keywords the employer used.
+- Required skills and tools (exact names)
+- Years of experience and any degree or education requirement, if mentioned
+- Key responsibilities in the employer's language
+- Nice-to-have / bonus qualifications
+- Industry or domain knowledge required
 
-JOB: ${job.title} at ${job.company ?? "the employer"}
-LINK: ${job.url}
+STEP 2: write the resume, mirroring those extracted requirements exactly in the employer's language.
 
-FULL JOB POSTING (this is the exact posting I am applying to; use only this text, and do not open the link or search the web for the posting):
+JOB TITLE: ${job.title}
+COMPANY: ${job.company ?? "the employer"}
+
+FULL JOB DESCRIPTION (use only this text; do not open any link or search the web for the posting):
 ${posting.slice(0, 30000)}
 
-ROLE FOCUS: ${CATEGORY_FOCUS[job.category]}
+CATEGORY FOCUS: ${CATEGORY_FOCUS[job.category]}
 
-MY WORK HISTORY (numbered in locked order):
+ELIZABETH'S INFO:
+${CONTACT.name} | ${CONTACT.location} | ${CONTACT.phone} | ${CONTACT.email}
+
+WORK HISTORY - REVERSE CHRONOLOGICAL, LOCKED ORDER (most recent first, oldest last):
 ${workHistoryText()}
 
-MY ADDITIONAL REAL EXPERIENCE (facts you may use, under the role named in each item):
+ADDITIONAL REAL EXPERIENCE (facts she may use, under the role named in each item):
 ${extra}
 
-MY CERTIFICATIONS:
+CERTIFICATIONS:
 ${CERTIFICATIONS.map((c) => `- ${c}`).join("\n")}
 
-MY SKILLS BANK:
+FULL SKILLS BANK (pull relevant skills from here based on the role):
 ${SKILLS}
 
-RULES (follow every one):
-1. Truth: use only facts, numbers, employers, and dates from my history and additional experience. Never invent a metric, employer, client, tool, clearance, degree, or certification. Reframe my real work in the employer's vocabulary wherever the meaning stays true (for example, Davis-Bacon labor standards work is wage and hour and labor compliance; training clients' staff is training and coaching; coordinating IT, Legal, and executives is partnering with leaders). Do not claim a duty I have no basis for.
-2. Fit to this job: pick and rewrite bullets so most of them speak to the posting's listed responsibilities and qualifications, in the posting's words. Drop bullets that point to a different field (for example sales metrics for an HR role) unless the posting asks for them. The summary, titles, bullets, and competencies should all read as this job's function.
-3. Titles for MY OWN BUSINESS roles: replace the title with a functional job title that truthfully describes the work I did there and is closely related to the job being applied for, so the role reads as the same kind of work. Make it similar to the posting's title but never the posting's exact title, which reads as copied (for a "Proposal Manager" posting, use something like "Senior Proposal Consultant" or "Proposal Development Lead", not "Proposal Manager"). Senior, Lead, Principal, and Manager level titles are allowed wherever my work supports them; use Director, VP, Head, or Chief only when the posting is at that level. Never use Founder, Co-Founder, Owner, Owner/Operator, Proprietor, President, CEO, ownership Partner, or Self-Employed. Keep the company name, location, and dates exactly as given.
-4. Titles for EMPLOYER roles: keep the exact title given.
-5. Self-employment and my builds: do not present me as an entrepreneur. Never write founded, launched my, my firm, my practice, my company, own business, or startup founder. Describe the work, not the ownership. Include a business only when its work speaks to this posting, and place each fact where it proves a requirement. Interviewers have valued that I build tools and platforms: whenever the posting involves technology, software, automation, data, process improvement, or building something new, show what I built (BidWinAlert, the Defense Comply platform) as proof I can do this job and more.
-6. Never use an em dash or en dash. Use a comma, a colon, or a plain hyphen.
-7. No filler phrases such as "results-driven", "detail-oriented", "dynamic", "passionate", or "proven track record".
-8. Every bullet shows an accomplishment worth mentioning, not just a duty: a result, a number, a scale (clients, teams, agencies, accounts), a win, or something I built or improved. Every bullet also names a specific skill, tool, law, regulation, agency, or methodology.
-9. The summary is 4 sentences at most. Its first sentence names the posting's role function and my strongest match to the employer's top 2 or 3 priorities. Pitch me as fully qualified for the posting's level, and close with a differentiator.
-9a. If the posting names an agency, branch, domain, methodology, framework, or tool that my history supports, name it in the summary and in the bullets.
-9b. Numbers: copy every number exactly as written in my history. My government contract activity figure is $472M+. Never round, shrink, combine, or replace a number, and never use a number that is not in my history.
-10. Core competencies: 9 to 12 short items using the posting's exact terms that my history or additional experience supports.
-11. Leave out roles that do not help for this job, but keep the ones you include in the numbered order above. Never reorder them.
-12. Education: include the EDUCATION section only when the posting mentions a degree, education, or school. Then use exactly the one line given in the format below, nothing else. When the posting does not mention them, leave the EDUCATION section out entirely. No references, no salary, no personal notes, no trial or engagement offers.
-13. Length: 1 to 1.5 pages.
-14. Field language: if the posting is not about government contracting, grants, or federal compliance, do not cite federal regulations or programs by name or code (FAR, DFARS, EDGAR, 2 CFR Part 200, 24 CFR Part 58, Davis-Bacon, CMMC, NIST, HUD, CDBG, HOME, LIHTC, SAM.gov) unless the posting names them. Describe that work in the posting's own field terms (compliance, audits, documentation, policy, training) or leave it out.
-15. Dollar amounts: use them only for results I personally produced (contracts won, revenue closed). Never mention budgets, operating costs, company revenue or funding, project or construction costs, prices, or any other organization's financials, even if they appear in my history or the posting.
-16. Do not claim knowledge of specific state laws or "multi-state employment law" unless my history says so. My NC, SC, and GA work was compliance training and technical assistance.
-17. Individual results: my dollar figures, win rates, and client results come from my own work, not team or company totals. Where it strengthens the bullet, make that clear with honest wording such as "personally captured", "personally secured", or "as lead proposal writer". Do not use it on bullets about teams I built or led.
-18. Years of experience: only attach years to a field when my history supports that many years in it. 18+ years is my total professional experience; my people operations and HR work was 2010 to 2018 at Found Crisis Services. Do not write, for example, "18+ years of HR leadership".
-19. No repeats: each fact appears once on the resume. Do not restate the same duty or number in two bullets of the same role.
+RESUME WRITING RULES:
+- Do NOT use em dashes or en dashes anywhere. Use a hyphen (-) or rewrite the sentence.
+- Do NOT use generic filler phrases like "results-driven", "detail-oriented", "dynamic", "passionate", or "proven track record of success".
+- Every bullet must contain a specific achievement, metric, or named skill. No vague statements.
+- Mirror the employer's EXACT language and keywords from the extracted requirements. If they say "win/loss ratio", use "win/loss ratio"; if they say "sales themes", use "sales themes"; if they say "solutioning", use "solutioning".
+- The Professional Summary (4 sentences max) must open with the most compelling match to this specific role, lead with her 18+ years of experience, and name the employer's top 2-3 priorities directly. Hiring managers often read only this top portion, so make it the strongest part of the resume.
+- Each bullet in the PRIMARY role must address at least one requirement from the extracted key requirements.
+- If the job names a specific agency, branch, or domain (e.g., Air Force, Space Force), name it prominently in the summary AND in the relevant bullets.
+- If the job names a methodology (e.g., Shipley), name it in the summary AND experience.
+- If the job names a tool (e.g., Salesforce), name it in experience.
+- Omit roles that add no value for this specific position, but NEVER reorder the roles you keep. Keep them in the locked order above.
+- Titles for her own businesses (marked MY OWN BUSINESS): use a functional title closely related to this job and similar to the posting's title, but never the posting's exact title (for a "Proposal Manager" posting, use something like "Senior Proposal Consultant"). Never use Founder, Co-Founder, Owner, Owner/Operator, Proprietor, President, CEO, or Self-Employed, and never write founded, launched my, my firm, or my company. Keep employer role titles exactly as given.
+- Show what she built (BidWinAlert, the Defense Comply platform) whenever the job involves technology, software, automation, data, process improvement, or building something new. Interviewers value that she builds tools.
+- Use only facts and numbers from her history. Never invent a metric, employer, tool, clearance, degree, or certification. Her government contract activity is $472M+, her own individual result; never change the number, but frame it in the job's terms (for example, captured or won for a capture role, analyzed or managed for an analyst or contracts role).
+- Dollar amounts only for results she personally produced. Never mention budgets, costs, prices, or any organization's revenue or funding.
+- Education: include an EDUCATION section only when the posting requires or prefers a degree. Then use exactly this one line: ${EDUCATION_LINE}. Otherwise leave education out entirely.
+- No references section. No salary. No personal notes. No trial or engagement offers.
+- Target length: 1 to 1.5 pages. Strong and complete, not padded, not cut short.
 
-OUTPUT (work fast: go straight to the file, no plan or draft in the chat):
-1. Create a PDF named "${file}.pdf" and give it to me to download. Build it with code so the text is real, selectable text that applicant tracking systems can read (not an image). Format: US Letter, one column, 0.6 to 0.75 inch margins, a clean standard font (Helvetica or similar) at 10 to 11 pt for body text, my name larger at the top, bold section headings, simple round bullets, no tables, text boxes, images, colors, icons, or headers and footers. Each role heading line shows the company, title, location, and dates. Do not show the resume text in the chat. Follow this structure:
-# ${CONTACT.name}
+OUTPUT:
+1. Create a PDF named "${file}.pdf" and give it to me to download. Build it with code so the text is real, selectable text that applicant tracking systems can read (not an image). Format: US Letter, one column, 0.6 to 0.75 inch margins, Helvetica at 10 to 11 pt for body text, her name larger at the top, bold section headings, simple bullets, no tables, text boxes, images, colors, icons, or headers and footers. Use plain characters only: write "T&M" with no added semicolon, and draw bullets as a plain hyphen or a true bullet character, never a control character. Do not show the resume text in the chat. Follow this structure:
+
+${CONTACT.name}
 ${CONTACT.location} | ${CONTACT.phone} | ${CONTACT.email}
-## PROFESSIONAL SUMMARY
-(summary paragraph)
-## CORE COMPETENCIES
-(items separated by " | ")
-## PROFESSIONAL EXPERIENCE
-### (Company) - (Title per rules 3 and 4) (location as given) | (dates as given)
-- (bullet)
-## CERTIFICATIONS
-- (certification)
-## EDUCATION (only when rule 12 calls for it)
-- ${EDUCATION_LINE}
 
-2. Before handing me the file, check it against every rule above (especially no em or en dashes, no budgets or company financials, titles, and role order) and fix anything that breaks one.
+PROFESSIONAL SUMMARY
+4 sentences max. Lead with the strongest match. Name the role's top priorities. Close with a differentiator.
 
-3. After the file, add a short note of 3 to 5 lines: which roles and certifications you left out and why, and any posting requirements I don't clearly meet, so I can prepare for them in an interview.`;
+CORE COMPETENCIES
+9 to 12 of the posting's exact terms that her history supports, separated by " | "
+
+PROFESSIONAL EXPERIENCE
+Company Name - Job Title (location as given) | Start Date - End Date
+- Bullet using employer's exact language
+- Bullet with specific metric or achievement
+
+CERTIFICATIONS
+- Certification
+
+EDUCATION (only when the education rule calls for it)
+
+2. Before handing me the file, check it against every rule above and fix anything that breaks one.
+
+3. After the file, add a short note of 3 to 5 lines: which roles you left out and why, and any posting requirements she doesn't clearly meet, so she can prepare for them in an interview.`;
 }
 
 const OWNER_WORDS = /\b(founder|co-founder|founded|owner|owner\/operator|proprietor|self-employed|my firm|my practice|my company)\b/i;

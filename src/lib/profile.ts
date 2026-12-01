@@ -55,7 +55,7 @@ export const WORK_HISTORY: { key: string; heading: string; selfOwned: boolean; b
   },
   {
     key: "Federal Contracting Solutions",
-    heading: "Federal Contracting Solutions - Senior Business Development Consultant (Contract/Consulting, Remote) | June 2021 to December 2024",
+    heading: "Federal Contracting Solutions - Senior Business Development Consultant (Remote) | June 2021 to December 2024",
     selfOwned: false,
     bullets: [
       "Drove $472M+ in government contract activity with a sustained 72% win rate across DoD military departments (Army, Navy, Air Force, Space Force, SOCOM, CYBERCOM, DIA, DISA), HUD, HHS, and GSA",
@@ -72,7 +72,7 @@ export const WORK_HISTORY: { key: string; heading: string; selfOwned: boolean; b
   },
   {
     key: "Syxsense",
-    heading: "Syxsense - Senior Business Development Specialist (Contract/Consulting, Remote) | January 2022 to January 2024",
+    heading: "Syxsense - Senior Business Development Specialist (Remote) | January 2022 to January 2024",
     selfOwned: false,
     bullets: [
       "Expanded presence in federal IT ecosystem; increased revenue from key accounts by 40% through consultative selling",
@@ -85,7 +85,7 @@ export const WORK_HISTORY: { key: string; heading: string; selfOwned: boolean; b
   },
   {
     key: "GoHighLevel",
-    heading: "GoHighLevel - Business Development Specialist (Contract/Consulting, Remote) | September 2019 to December 2023",
+    heading: "GoHighLevel - Business Development Specialist (Remote) | September 2019 to December 2023",
     selfOwned: false,
     bullets: [
       "Closed $3M+ in recurring revenue through direct client acquisition and strategic partnerships",
