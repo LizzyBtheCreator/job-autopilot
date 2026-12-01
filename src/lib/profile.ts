@@ -128,6 +128,8 @@ export const CERTIFICATIONS = [
   "Certified ScrumMaster (CSM)",
   "Google Data Analytics Certificate",
   "CompTIA A+ (in progress)",
+  "CompTIA Security+ (in progress) [list only when the posting names security certifications or cybersecurity work]",
+  "Certified Information Systems Security Professional (CISSP) (in progress) [list only when the posting names security certifications or cybersecurity work]",
   "SHRM Certified Professional (SHRM-CP) (in progress)",
 ];
 
