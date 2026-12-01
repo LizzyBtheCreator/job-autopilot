@@ -132,7 +132,7 @@ export const CERTIFICATIONS = [
 ];
 
 // The one education line, shown only when the posting mentions a degree, education, or school.
-export const EDUCATION_LINE = "Information Technology, Western Governors University, in progress (expected graduation late 2027)";
+export const EDUCATION_LINE = "Master of Science, Information Technology, Western Governors University, in progress (expected graduation late 2027)";
 
 export const SKILLS = `Sales and Business Development: CRM tools (Salesforce, HubSpot, GoHighLevel), consultative selling, pipeline management (200+ accounts), lead generation, SaaS sales, social media management and digital marketing, content creation and brand strategy, Facebook/Instagram paid advertising, community management, account management, quota attainment (120%), $3M+ in recurring revenue closed
 
