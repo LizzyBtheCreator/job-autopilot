@@ -146,8 +146,10 @@ const FILLER = [
 
 // The original tool's resume prompt (the one that got her the most interviews), run in a Claude chat.
 // It keeps the original's two steps and rules. Changes from the original are only her later corrections:
-// $472M+, her own-results dollar rule, role-related titles instead of Founder, education only when a
-// degree is asked for, no trial offer, and Claude making the PDF.
+// $472M+, her own-results dollar rule, role-related titles instead of Founder, no trial offer, and Claude
+// making the PDF. On 2026-12-03 the structure of her four interview-winning resumes was brought back:
+// Federal Contracting Solutions near the top with the most bullets, 3 to 5 roles, no Core Competencies,
+// bullets in the posting's own words, and the master's in progress on every resume.
 export function buildChatPrompt(job: Job, posting: string): string {
   const extra = ADDITIONAL_EXPERIENCE.map((e) => `- ${e}`).join("\n") || "(none)";
   const file = resumeFileName(job.title);
@@ -173,7 +175,7 @@ CATEGORY FOCUS: ${CATEGORY_FOCUS[job.category]}
 ELIZABETH'S INFO:
 ${CONTACT.name} | ${CONTACT.location} | ${CONTACT.phone} | ${CONTACT.email}
 
-WORK HISTORY - REVERSE CHRONOLOGICAL, LOCKED ORDER (most recent first, oldest last):
+WORK HISTORY - LOCKED ORDER (use this order exactly, even where the dates are not in date order):
 ${workHistoryText()}
 
 ADDITIONAL REAL EXPERIENCE (facts she may use, under the role named in each item):
@@ -190,22 +192,27 @@ RESUME WRITING RULES:
 - Do NOT use generic filler phrases like "results-driven", "detail-oriented", "dynamic", "passionate", or "proven track record of success".
 - Every bullet must contain a specific achievement, metric, or named skill. No vague statements.
 - Mirror the employer's EXACT language and keywords from the extracted requirements. If they say "win/loss ratio", use "win/loss ratio"; if they say "sales themes", use "sales themes"; if they say "solutioning", use "solutioning".
-- The Professional Summary (4 sentences max) must open with the most compelling match to this specific role, lead with her 18+ years of experience, and name the employer's top 2-3 priorities directly. Hiring managers often read only this top portion, so make it the strongest part of the resume.
+- The Professional Summary (4 sentences max) must open with a professional identity that matches this role (for example, "Federal proposal manager with 18+ years..." or "Federal contract specialist with 18+ years..."), put numbers in the first two sentences (72% win rate and $472M+ framed to the job; when the category focus says not to lead with BD or sales metrics, use its numbers instead, such as zero audit findings across 100+ engagements), and name the employer's top 2-3 priorities directly. If the first line does not pull the reader in, they stop reading. Hiring managers often read only this top portion, so make it the strongest part of the resume.
 - Each bullet in the PRIMARY role must address at least one requirement from the extracted key requirements.
 - If the job names a specific agency, branch, or domain (e.g., Air Force, Space Force), name it prominently in the summary AND in the relevant bullets.
 - If the job names a methodology (e.g., Shipley), name it in the summary AND experience.
 - If the job names a tool (e.g., Salesforce), name it in experience.
-- Omit roles that add no value for this specific position, but NEVER reorder the roles you keep. Keep them in the locked order above.
+- Use 3 to 5 roles. Omit roles that add no value for this specific position, but NEVER reorder the roles you keep. Keep them in the locked order above.
+- Federal Contracting Solutions is the anchor role on every resume: include it and give it the most bullets (5 to 8), each one rewriting a duty or requirement from the posting as something she did there.
+- Always include BidWinAlert with 2 or 3 bullets that show she built it. Interviewers ask about it.
+- Include Defense Comply only for compliance, GRC, CMMC, cybersecurity, IT security, or regulatory roles. For any other role, leave it out.
+- Leave out the Tax and Financial Services Practice. Leave out Found Crisis Services, and the Found Crisis facts in the additional experience, unless the role is HR, people operations, DEI, or community or workforce development.
+- Mirror the posting word for word: where her history supports a duty or requirement, use the posting's exact wording for it in a bullet. Applicant tracking systems score exact matches.
 - Titles for her own businesses (marked MY OWN BUSINESS): use a functional title closely related to this job and similar to the posting's title, but never the posting's exact title (for a "Proposal Manager" posting, use something like "Senior Proposal Consultant"). Never use Founder, Co-Founder, Owner, Owner/Operator, Proprietor, President, CEO, or Self-Employed, and never write founded, launched my, my firm, or my company. Keep employer role titles exactly as given.
 - Show what she built (BidWinAlert, the Defense Comply platform) whenever the job involves technology, software, automation, data, process improvement, or building something new. Interviewers value that she builds tools.
 - Use only facts and numbers from her history. Never invent a metric, employer, tool, clearance, degree, or certification. Her government contract activity is $472M+, her own individual result; never change the number, but frame it in the job's terms (for example, captured or won for a capture role, analyzed or managed for an analyst or contracts role).
 - Dollar amounts only for results she personally produced. Never mention budgets, costs, prices, or any organization's revenue or funding.
-- Education: include an EDUCATION section only when the posting requires or prefers a degree. Then use exactly this one line: ${EDUCATION_LINE}. Otherwise leave education out entirely.
+- Education: every resume ends with an EDUCATION section of exactly this one line: ${EDUCATION_LINE}. List no other school or degree.
 - No references section. No salary. No personal notes. No trial or engagement offers.
 - Target length: 1 to 1.5 pages. Strong and complete, not padded, not cut short.
 
 OUTPUT:
-1. Create a PDF named "${file}.pdf" and give it to me to download. Build it with code so the text is real, selectable text that applicant tracking systems can read (not an image). Format: US Letter, one column, 0.6 to 0.75 inch margins, Helvetica at 10 to 11 pt for body text, her name larger at the top, bold section headings, simple bullets, no tables, text boxes, images, colors, icons, or headers and footers. Use plain characters only: write "T&M" with no added semicolon, and draw bullets as a plain hyphen or a true bullet character, never a control character. Do not show the resume text in the chat. Follow this structure:
+1. Create a PDF named "${file}.pdf" and give it to me to download. Build it with code so the text is real, selectable text that applicant tracking systems can read (not an image). Format: US Letter, one column, 0.6 to 0.75 inch margins, Helvetica at 10 to 11 pt for body text, her name larger at the top, bold section headings, simple bullets, no tables, text boxes, images, colors, icons, or headers and footers. Use plain characters only: write "T&M" with no added semicolon, and draw bullets as a plain hyphen or a true bullet character, never a control character. Do not show the resume text in the chat. Follow this structure (no Core Competencies or skills section):
 
 ${CONTACT.name}
 ${CONTACT.location} | ${CONTACT.phone} | ${CONTACT.email}
@@ -213,18 +220,16 @@ ${CONTACT.location} | ${CONTACT.phone} | ${CONTACT.email}
 PROFESSIONAL SUMMARY
 4 sentences max. Lead with the strongest match. Name the role's top priorities. Close with a differentiator.
 
-CORE COMPETENCIES
-9 to 12 of the posting's exact terms that her history supports, separated by " | "
-
 PROFESSIONAL EXPERIENCE
 Company Name - Job Title (location as given) | Start Date - End Date
-- Bullet using employer's exact language
+- Bullet using the posting's exact wording
 - Bullet with specific metric or achievement
 
 CERTIFICATIONS
 - Certification
 
-EDUCATION (only when the education rule calls for it)
+EDUCATION
+${EDUCATION_LINE}
 
 2. Before handing me the file, check it against every rule above and fix anything that breaks one.
 

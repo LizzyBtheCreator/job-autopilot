@@ -40,20 +40,6 @@ export const WORK_HISTORY: { key: string; heading: string; selfOwned: boolean; b
     ],
   },
   {
-    key: "Precise Consulting Services",
-    heading: "Precise Consulting Services - Principal Consultant (Remote) | 2006 to Present",
-    selfOwned: true,
-    bullets: [
-      "Administered CDBG grants across the full program lifecycle: procurement, environmental review (24 CFR Part 58), Davis-Bacon, HUD/IDIS reporting, single audit (2 CFR Part 200 Subpart F), and grant closeout",
-      "Directly served 100+ veterans across NC, SC, and GA (2014 to 2022), advising on housing placement, group home development, and new residential development",
-      "Managed full grant lifecycle across HUD, CDBG, HOME, LIHTC, CDFI, HUD-VASH, and Grants Per Diem programs including procurement, compliance, reporting, audit preparation, and closeout",
-      "Provided federal compliance advisory across 2 CFR Part 200, FAR, EDGAR, Davis-Bacon, environmental review (24 CFR Part 58), and SAM.gov navigation with zero audit findings across 100+ client engagements",
-      "Wrote and developed winning federal proposals and grant applications across defense, civilian, and housing program areas",
-      "Delivered government contracting compliance training and technical assistance to organizations across NC, SC, and GA",
-      "Directed community development program serving 200+ at-risk youth and families annually over 8 years",
-    ],
-  },
-  {
     key: "Federal Contracting Solutions",
     heading: "Federal Contracting Solutions - Senior Business Development Consultant (Remote) | June 2021 to December 2024",
     selfOwned: false,
@@ -99,6 +85,20 @@ export const WORK_HISTORY: { key: string; heading: string; selfOwned: boolean; b
     ],
   },
   {
+    key: "Precise Consulting Services",
+    heading: "Precise Consulting Services - Principal Consultant (Remote) | 2006 to Present",
+    selfOwned: true,
+    bullets: [
+      "Administered CDBG grants across the full program lifecycle: procurement, environmental review (24 CFR Part 58), Davis-Bacon, HUD/IDIS reporting, single audit (2 CFR Part 200 Subpart F), and grant closeout",
+      "Directly served 100+ veterans across NC, SC, and GA (2014 to 2022), advising on housing placement, group home development, and new residential development",
+      "Managed full grant lifecycle across HUD, CDBG, HOME, LIHTC, CDFI, HUD-VASH, and Grants Per Diem programs including procurement, compliance, reporting, audit preparation, and closeout",
+      "Provided federal compliance advisory across 2 CFR Part 200, FAR, EDGAR, Davis-Bacon, environmental review (24 CFR Part 58), and SAM.gov navigation with zero audit findings across 100+ client engagements",
+      "Wrote and developed winning federal proposals and grant applications across defense, civilian, and housing program areas",
+      "Delivered government contracting compliance training and technical assistance to organizations across NC, SC, and GA",
+      "Directed community development program serving 200+ at-risk youth and families annually over 8 years",
+    ],
+  },
+  {
     key: "Found Crisis Services",
     heading: "Found Crisis Services - Founder and Director | Fayetteville, NC | 2010 to 2018",
     selfOwned: true,
@@ -133,7 +133,7 @@ export const CERTIFICATIONS = [
   "SHRM Certified Professional (SHRM-CP) (in progress)",
 ];
 
-// The one education line, shown only when the posting mentions a degree, education, or school.
+// The one education line, shown on every resume. Only the master's in progress, nothing else.
 export const EDUCATION_LINE = "Master of Science, Information Technology, Western Governors University, in progress (expected graduation late 2027)";
 
 export const SKILLS = `Sales and Business Development: CRM tools (Salesforce, HubSpot, GoHighLevel), consultative selling, pipeline management (200+ accounts), lead generation, SaaS sales, social media management and digital marketing, content creation and brand strategy, Facebook/Instagram paid advertising, community management, account management, quota attainment (120%), $3M+ in recurring revenue closed
