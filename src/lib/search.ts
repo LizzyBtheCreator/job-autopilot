@@ -26,6 +26,10 @@ export const EXCLUDED_SITES = [
   "careerbuilder.com", "simplyhired.com", "salary.com", "myworkdayjobs.com", "applytojob.com",
 ];
 
+// A query that names Houston, Texas, or on-site is looking for jobs you would move or commute for,
+// so on-site and hybrid results from it are kept instead of dropped by the remote-only filter.
+export const ONSITE_OK_QUERY = /\b(houston|texas|on-?site)\b/i;
+
 // Postings on these sites are dropped even if a search returns them.
 const SKIPPED_HOSTS = /(^|\.)(applytojob\.com|myworkdayjobs\.com)$/i;
 
@@ -250,7 +254,7 @@ export async function runSearch(): Promise<string> {
       const reason =
         notAJobReason(url, rawTitle) ??
         clearanceReason(text) ??
-        notRemoteReason(text) ??
+        (ONSITE_OK_QUERY.test(q.query) ? null : notRemoteReason(text)) ??
         salaryReason(salary.max, settings.min_salary);
       if (reason) { drop(reason); continue; }
 
