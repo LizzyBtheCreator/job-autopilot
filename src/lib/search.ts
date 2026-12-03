@@ -6,9 +6,10 @@ import type { DroppedResult, QueryStats, SearchQuery, Settings } from "./types";
 // Searching these application sites returns one posting per result instead of job-board lists.
 // Google limits how long a query can be, so the sites go out in groups, one search per group.
 // Workday is left out on purpose: its applications are long and none of them led to an interview.
+// JazzHR (applytojob.com) is left out too: many applications there and no responses.
 const ATS_SITE_GROUPS = [
   ["greenhouse.io", "lever.co", "ashbyhq.com", "apply.workable.com", "icims.com"],
-  ["smartrecruiters.com", "jobvite.com", "bamboohr.com", "breezy.hr", "recruitee.com", "ats.rippling.com", "applytojob.com"],
+  ["smartrecruiters.com", "jobvite.com", "bamboohr.com", "breezy.hr", "recruitee.com", "ats.rippling.com"],
 ];
 const SITE_FILTERS = ATS_SITE_GROUPS.map((g) => `(${g.map((s) => `site:${s}`).join(" OR ")})`);
 
@@ -19,11 +20,14 @@ const MAX_PAGES = 3;
 const QUERIES_AT_ONCE = 3;
 
 // Sites left out of open-web queries. LinkedIn, Indeed and the other big aggregators block page
-// fetching, so a tailored resume could not read the full posting. Workday is left out by choice.
+// fetching, so a tailored resume could not read the full posting. Workday and JazzHR are left out by choice.
 export const EXCLUDED_SITES = [
   "linkedin.com", "indeed.com", "glassdoor.com", "ziprecruiter.com", "monster.com",
-  "careerbuilder.com", "simplyhired.com", "salary.com", "myworkdayjobs.com",
+  "careerbuilder.com", "simplyhired.com", "salary.com", "myworkdayjobs.com", "applytojob.com",
 ];
+
+// Postings on these sites are dropped even if a search returns them.
+const SKIPPED_HOSTS = /(^|\.)(applytojob\.com|myworkdayjobs\.com)$/i;
 
 interface SerperResult {
   title?: string;
@@ -237,6 +241,9 @@ export async function runSearch(): Promise<string> {
 
       if (!url || !rawTitle) { drop("Missing link or title"); continue; }
       if (seenThisRun.has(url)) { drop("Duplicate of another result in this run"); continue; }
+      try {
+        if (SKIPPED_HOSTS.test(new URL(url).hostname)) { drop("JazzHR or Workday posting (left out by choice)"); continue; }
+      } catch { /* a bad URL is handled by the checks below */ }
       seenThisRun.add(url);
 
       const salary = parseSalary(text);

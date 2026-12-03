@@ -24,7 +24,7 @@ export default async function SettingsPage() {
         <p className="text-sm text-stone-500">
           Each query runs on Google through Serper, limited to employer application sites so every result is a single
           posting. The sites go out in two searches per query: Greenhouse, Lever, Ashby, Workable and iCIMS, then
-          SmartRecruiters, Jobvite, BambooHR, Breezy, Recruitee, Rippling and JazzHR. Workday is not searched. When Serper
+          SmartRecruiters, Jobvite, BambooHR, Breezy, Recruitee and Rippling. Workday and JazzHR are not searched. When Serper
           returns only 10 results at a time, up to 3 pages are read per search, set by Results per query (20 means 2
           pages), and each page uses one Serper search. If your Serper plan does not allow application sites, it
           searches the open web instead and leaves out these sites: {EXCLUDED_SITES.join(", ")}.
