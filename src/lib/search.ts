@@ -125,6 +125,23 @@ async function searchAllSites(query: string, exclusions: string, settings: Setti
   return { rows, note: notes.join("; ") || null };
 }
 
+// Serper's free plan rejects the date filter, so searches fall back to running without it and
+// months-old postings come back. When Google gives a result's date, it is checked here instead.
+const RECENCY_DAYS: Record<Settings["recency"], number | null> = { d: 1, w: 7, m: 30, y: 365, any: null };
+
+// Days since a Serper date such as "3 days ago", "2 weeks ago" or "Oct 5, 2026". Null when unreadable.
+export function ageInDays(date: string | undefined, now = Date.now()): number | null {
+  if (!date) return null;
+  const rel = date.trim().match(/^(\d+)\s+(minute|hour|day|week|month|year)s?\s+ago$/i);
+  if (rel) {
+    const n = Number(rel[1]);
+    const perUnit: Record<string, number> = { minute: 1 / 1440, hour: 1 / 24, day: 1, week: 7, month: 30, year: 365 };
+    return n * perUnit[rel[2].toLowerCase()];
+  }
+  const t = Date.parse(date);
+  return Number.isNaN(t) ? null : Math.max(0, (now - t) / 86_400_000);
+}
+
 function normalizeUrl(raw: string): string {
   try {
     const u = new URL(raw);
@@ -249,6 +266,10 @@ export async function runSearch(): Promise<string> {
         if (SKIPPED_HOSTS.test(new URL(url).hostname)) { drop("JazzHR or Workday posting (left out by choice)"); continue; }
       } catch { /* a bad URL is handled by the checks below */ }
       seenThisRun.add(url);
+
+      const maxDays = RECENCY_DAYS[settings.recency];
+      const age = ageInDays(r.date);
+      if (maxDays !== null && age !== null && age > maxDays) { drop(`Posted ${r.date} (older than your date setting)`); continue; }
 
       const salary = parseSalary(text);
       const reason =
