@@ -35,7 +35,7 @@ export default async function SettingsPage() {
       <section className="card text-sm text-stone-600 dark:text-stone-400">
         <h2 className="mb-1 font-semibold text-stone-900 dark:text-stone-100">Filters that always apply</h2>
         <ul className="ml-5 list-disc space-y-1">
-          <li>Remote only. A result is dropped only when it clearly says on-site or hybrid and never says remote. Queries that name Houston, Texas, or on-site keep on-site and hybrid jobs.</li>
+          <li>Remote only. A result is dropped only when it clearly says on-site or hybrid and never says remote. Queries that name Houston, Texas, on-site, or energy, utility, oil and gas, or data center work keep on-site and hybrid jobs.</li>
           <li>Salary at or above your minimum. No salary listed counts as passing.</li>
           <li>No roles that require an active security clearance. &quot;Able to obtain&quot; is allowed.</li>
           <li>When you open a job, the full posting is checked again and anything that slipped through is flagged on the job.</li>

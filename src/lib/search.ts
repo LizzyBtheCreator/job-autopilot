@@ -26,9 +26,11 @@ export const EXCLUDED_SITES = [
   "careerbuilder.com", "simplyhired.com", "salary.com", "myworkdayjobs.com", "applytojob.com",
 ];
 
-// A query that names Houston, Texas, or on-site is looking for jobs you would move or commute for,
-// so on-site and hybrid results from it are kept instead of dropped by the remote-only filter.
-export const ONSITE_OK_QUERY = /\b(houston|texas|on-?site)\b/i;
+// A query that names Houston, Texas, on-site, or energy, utility, oilfield or data center work is
+// looking for jobs you would move or commute for, so on-site and hybrid results from it are kept
+// instead of dropped by the remote-only filter.
+export const ONSITE_OK_QUERY =
+  /\b(houston|texas|on-?site|data cent(er|re)s?|power plants?|utilit(y|ies)|oil|gas|oilfield|energy|refiner(y|ies)|pipelines?|EPC)\b/i;
 
 // Postings on these sites are dropped even if a search returns them.
 const SKIPPED_HOSTS = /(^|\.)(applytojob\.com|myworkdayjobs\.com)$/i;
