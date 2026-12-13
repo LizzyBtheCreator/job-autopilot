@@ -16,8 +16,8 @@ export const CONTACT = {
 // because employers verify those.
 export const WORK_HISTORY: { key: string; heading: string; selfOwned: boolean; bullets: string[] }[] = [
   {
-    key: "Defense Comply",
-    heading: "Defense Comply - Founder and Principal Compliance Advisor (Remote) | 2024 to Present",
+    key: "Defense Compliance Solutions",
+    heading: "Defense Compliance Solutions - Founder and Principal Compliance Advisor (Remote) | 2024 to Present",
     selfOwned: true,
     bullets: [
       "Advise small and mid-size defense contractors pursuing CMMC certification and DoD contract eligibility",
@@ -156,7 +156,7 @@ export const CATEGORY_FOCUS: Record<Category, string> = {
   contracts:
     "CONTRACTS, CONTRACT ADMINISTRATION, or PROCUREMENT role. Lead with: FAR/DFARS compliance, cost/price proposals across FFP, CPFF, T&M, and fixed-price contract types, 100+ client engagements with zero audit findings, SBA 8(a)/IDIQ/GWAC/OTA/BAA vehicles, teaming agreements and subcontractor flow-downs, SAM.gov navigation. Anchor roles are Federal Contracting Solutions and Precise Consulting Services.",
   compliance:
-    "COMPLIANCE or GRC role. Lead with compliance program management and regulatory framework expertise. Primary roles: Defense Comply (active CMMC/NIST 800-171 advisory and its CMMC/FedRAMP/FISMA SaaS platform), Precise Consulting Services (federal compliance, zero audit findings across 100+ engagements), Federal Contracting Solutions (FAR/DFARS). Key frameworks: CMMC, NIST 800-171, FedRAMP, FISMA, FAR/DFARS, 2 CFR Part 200. Key skills: POA&M management, SSP documentation, SPRS scoring, audit readiness. Never lead with BD or sales metrics.",
+    "COMPLIANCE or GRC role. Lead with compliance program management and regulatory framework expertise. Primary roles: Defense Compliance Solutions (active CMMC/NIST 800-171 advisory and its CMMC/FedRAMP/FISMA SaaS platform), Precise Consulting Services (federal compliance, zero audit findings across 100+ engagements), Federal Contracting Solutions (FAR/DFARS). Key frameworks: CMMC, NIST 800-171, FedRAMP, FISMA, FAR/DFARS, 2 CFR Part 200. Key skills: POA&M management, SSP documentation, SPRS scoring, audit readiness. Never lead with BD or sales metrics.",
   grants:
     "GRANTS MANAGEMENT role. Lead with: full grant lifecycle (HUD, CDBG, HOME, LIHTC, CDFI, HUD-VASH, Grants Per Diem), 2 CFR Part 200 (Uniform Guidance), EDGAR, Davis-Bacon, single audit preparation, HUD/IDIS reporting, zero audit findings across 100+ client engagements. Anchor role is Precise Consulting Services.",
   program_ops:
@@ -164,15 +164,15 @@ export const CATEGORY_FOCUS: Record<Category, string> = {
   business_dev:
     "BUSINESS DEVELOPMENT role. Lead with: $472M+ in government contract activity, 72% win rate, $3M+ commercial recurring revenue, 120% quota attainment, 200+ account pipeline, Salesforce/HubSpot/GoHighLevel, strategic partnerships and teaming agreements. Anchor roles are Federal Contracting Solutions, Syxsense, and GoHighLevel.",
   consulting:
-    "CONSULTING role. Lead with: 18+ years of federal consulting across government contracting, compliance, grants, and community development, 100+ client engagements with zero audit findings, active CMMC advisory practice (Defense Comply), compliance training delivered across NC, SC, and GA. Anchor role is Precise Consulting Services.",
+    "CONSULTING role. Lead with: 18+ years of federal consulting across government contracting, compliance, grants, and community development, 100+ client engagements with zero audit findings, active CMMC advisory practice (Defense Compliance Solutions), compliance training delivered across NC, SC, and GA. Anchor role is Precise Consulting Services.",
   public_sector:
     "PUBLIC SECTOR / COMMUNITY, ECONOMIC, or WORKFORCE DEVELOPMENT role. Lead with: community development program leadership (200+ youth and families served annually over 8 years), 100+ veterans served across NC, SC, and GA, CDBG/HOME/LIHTC program lifecycle, technical assistance across NC, SC, and GA, stakeholder engagement. Anchor roles are Precise Consulting Services and Found Crisis Services.",
   dei_hr:
     "PEOPLE OPERATIONS, HR, DEI, HR COMPLIANCE, or EMPLOYEE RELATIONS role. Frame her as an HR and people operations professional. Lead with her HR lifecycle work at Found Crisis Services (recruiting, hiring, onboarding, supervising 100+ volunteers plus paid staff, payroll, benefits, performance management, offboarding, confidential matters), then training and development delivered to organizations across NC, SC, and GA, partnering with leaders and stakeholders, policy and documentation, and audit readiness (zero audit findings across 100+ engagements). Describe compliance work in HR terms, not federal regulation codes. Anchor roles are Found Crisis Services and Precise Consulting Services. Never lead with BD or sales metrics. Never mention WBE/MBE/SBE designations.",
   it:
-    "INFORMATION TECHNOLOGY role (IT project or program management, IT operations, IT compliance or governance, technical account management). Lead with: Syxsense endpoint security, patch management, and automation work, live technical demos, 35% operational efficiency improvement through system integration, cloud CRM and marketing automation configuration and remote end-user training, full-stack builds of two SaaS platforms (Defense Comply and BidWinAlert: Next.js, Supabase, Stripe, Anthropic API), IT security compliance (CMMC, NIST 800-171, FedRAMP, FISMA), PMP, CSM, Agile, ITIL, CMMI, CompTIA A+ in progress, MS Information Technology in progress. Anchor roles are Syxsense, Defense Comply, and BidWinAlert. Never lead with grant or HR work.",
+    "INFORMATION TECHNOLOGY role (IT project or program management, IT operations, IT compliance or governance, technical account management). Lead with: Syxsense endpoint security, patch management, and automation work, live technical demos, 35% operational efficiency improvement through system integration, cloud CRM and marketing automation configuration and remote end-user training, full-stack builds of two SaaS platforms (Defense Comply and BidWinAlert: Next.js, Supabase, Stripe, Anthropic API), IT security compliance (CMMC, NIST 800-171, FedRAMP, FISMA), PMP, CSM, Agile, ITIL, CMMI, CompTIA A+ in progress, MS Information Technology in progress. Anchor roles are Syxsense, Defense Compliance Solutions, and BidWinAlert. Never lead with grant or HR work.",
   solutions:
-    "SOLUTIONS CONSULTANT, SALES ENGINEER, CUSTOMER SUCCESS, or IMPLEMENTATION role at a software company. Lead with: live technical demos of IT management software (Syxsense), 40% revenue growth from key accounts, consultative selling, CRM and marketing automation configuration and end-user training (GoHighLevel), building compliance and govcon SaaS platforms (Defense Comply, BidWinAlert), deep CMMC, FedRAMP, and government contracting domain expertise, $3M+ recurring revenue, 120% quota attainment. Anchor roles are Syxsense, GoHighLevel, Defense Comply, and BidWinAlert.",
+    "SOLUTIONS CONSULTANT, SALES ENGINEER, CUSTOMER SUCCESS, or IMPLEMENTATION role at a software company. Lead with: live technical demos of IT management software (Syxsense), 40% revenue growth from key accounts, consultative selling, CRM and marketing automation configuration and end-user training (GoHighLevel), building compliance and govcon SaaS platforms (Defense Comply, BidWinAlert), deep CMMC, FedRAMP, and government contracting domain expertise, $3M+ recurring revenue, 120% quota attainment. Anchor roles are Syxsense, GoHighLevel, Defense Compliance Solutions, and BidWinAlert.",
 };
 
 export function workHistoryText(): string {
@@ -198,7 +198,7 @@ export const ADDITIONAL_EXPERIENCE: string[] = [
   "Found Crisis Services: ran succession planning, training staff to take over key roles",
   "Precise Consulting Services: designed and delivered compliance training and technical assistance for client organizations across NC, SC, and GA (training and development)",
   "Precise Consulting Services: applied Davis-Bacon labor standards and federal compliance requirements for client organizations in three states (NC, SC, GA)",
-  "Defense Comply and Federal Contracting Solutions: partnered with IT, Legal, contracts, and executive leaders to meet deadlines and resolve issues",
+  "Defense Compliance Solutions and Federal Contracting Solutions: partnered with IT, Legal, contracts, and executive leaders to meet deadlines and resolve issues",
   "18+ years coordinating cross-functional teams and 100+ client engagements",
   "Federal Contracting Solutions and her sales roles: built and trained GovCon and sales teams of 30+ to meet company revenue and pursuit goals",
 ];

@@ -200,7 +200,7 @@ RESUME WRITING RULES:
 - Use 3 to 5 roles. Omit roles that add no value for this specific position, but NEVER reorder the roles you keep. Keep them in the locked order above.
 - Federal Contracting Solutions is the anchor role on every resume: include it and give it the most bullets (5 to 8), each one rewriting a duty or requirement from the posting as something she did there.
 - Always include BidWinAlert with 2 or 3 bullets that show she built it. Interviewers ask about it.
-- Include Defense Comply only for compliance, GRC, CMMC, cybersecurity, IT security, or regulatory roles. For any other role, leave it out.
+- Include Defense Compliance Solutions only for compliance, GRC, CMMC, cybersecurity, IT security, or regulatory roles. For any other role, leave it out.
 - Leave out the Tax and Financial Services Practice. Leave out Found Crisis Services, and the Found Crisis facts in the additional experience, unless the role is HR, people operations, DEI, or community or workforce development.
 - Mirror the posting word for word: where her history supports a duty or requirement, use the posting's exact wording for it in a bullet. Applicant tracking systems score exact matches.
 - Titles for her own businesses (marked MY OWN BUSINESS): use a functional title closely related to this job and similar to the posting's title, but never the posting's exact title (for a "Proposal Manager" posting, use something like "Senior Proposal Consultant"). Never use Founder, Co-Founder, Owner, Owner/Operator, Proprietor, President, CEO, or Self-Employed, and never write founded, launched my, my firm, or my company. Keep employer role titles exactly as given.
